@@ -1,0 +1,42 @@
+services:
+  backend:
+    container_name: backend
+    hostname: open-lab.local
+    build:
+      context: .
+      dockerfile: ./docker/backend/Dockerfile
+    depends_on:
+      - openlab-db
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+      - SPRING_PROFILES_ACTIVE=dev
+      - JAVA_OPTS=-Xmx512m -XX:+UseContainerSupport -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    volumes:
+      - ./backend:/app
+      - /app/build
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+    networks:
+      - openlab
+
+  openlab-db:
+    container_name: openlab-db
+    hostname: openlab-db.local
+    image: postgres:17.0-alpine
+    restart: always
+    shm_size: 1034mb
+    ports:
+      - ${POSTGRES_DB_PORT}:5432
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB_NAME}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWD}
+    volumes:
+      - ./runtime/openlab-db:/var/lib/postgresql/data:rw
+    networks:
+      - openlab
+
+networks:
+  openlab:
+    external: false
