@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">OpenLab</string>
+    <!-- Strings related to login -->
+    <string name="prompt_login">Логин</string>
+    <string name="prompt_password">Пароль</string>
+    <string name="action_sign_in">Войти</string>
+    <string name="action_register">Зарегистрироваться</string>
+</resources>
