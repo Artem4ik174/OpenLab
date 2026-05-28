@@ -1,0 +1,62 @@
+package com.example.firstapplication.ui;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.example.firstapplication.R;
+
+public class FragmentSearch extends Fragment {
+
+    private EditText etSearch;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_search, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        etSearch = view.findViewById(R.id.et_search);
+
+        // Обработчик изменения текста в поле поиска
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // Здесь можно добавить фильтрацию карточек
+                if (s.length() > 0) {
+                    Toast.makeText(getContext(), "Поиск: " + s.toString(), Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    // Метод для получения текста поиска (можно использовать из MainActivity)
+    public String getSearchQuery() {
+        return etSearch != null ? etSearch.getText().toString() : "";
+    }
+
+    // Метод для очистки поиска
+    public void clearSearch() {
+        if (etSearch != null) {
+            etSearch.setText("");
+        }
+    }
+}

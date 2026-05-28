@@ -1,34 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="60dp"
     android:orientation="horizontal"
     android:background="#FFFFFF"
     android:elevation="8dp"
-    android:padding="8dp"
-    android:gravity="center">
+    android:weightSum="3"
+    android:gravity="center"
+    android:padding="4dp">
 
     <Button
-        android:id="@+id/btn1"
+        android:id="@+id/btn_home"
         android:layout_width="0dp"
         android:layout_weight="1"
-        android:layout_height="wrap_content"
-        android:text="Кнопка 1"
-        android:layout_margin="4dp" />
+        android:layout_height="match_parent"
+        android:text="Главная"
+        android:drawableTop="@drawable/ic_home"
+        style="?android:attr/borderlessButtonStyle"/>
 
     <Button
-        android:id="@+id/btn2"
+        android:id="@+id/btn_create"
         android:layout_width="0dp"
         android:layout_weight="1"
-        android:layout_height="wrap_content"
-        android:text="Кнопка 2"
-        android:layout_margin="4dp" />
+        android:layout_height="match_parent"
+        android:text="Создать пост"
+        android:drawableTop="@drawable/ic_add"
+        style="?android:attr/borderlessButtonStyle"/>
 
     <Button
-        android:id="@+id/btn3"
+        android:id="@+id/btn_profile"
         android:layout_width="0dp"
         android:layout_weight="1"
-        android:layout_height="wrap_content"
-        android:text="Кнопка 3"
-        android:layout_margin="4dp" />
+        android:layout_height="match_parent"
+        android:text="Профиль"
+        android:drawableTop="@drawable/ic_person"
+        style="?android:attr/borderlessButtonStyle"/>
 </LinearLayout>
