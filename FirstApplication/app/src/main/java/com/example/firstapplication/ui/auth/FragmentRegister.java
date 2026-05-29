@@ -1,5 +1,6 @@
 package com.example.firstapplication.ui.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -11,6 +12,7 @@ import android.widget.EditText;
 import androidx.fragment.app.Fragment;
 
 import com.example.firstapplication.R;
+import com.example.firstapplication.ui.MainActivity;
 
 public class FragmentRegister extends Fragment {
 
@@ -33,10 +35,13 @@ public class FragmentRegister extends Fragment {
         reg.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-
                 Log.d("TAG", "password" + password.getText().toString() + "\n login" + login.getText().toString());
-
+                // Переход в основную активность
+                Intent intent = new Intent(getActivity(), MainActivity.class);
+                //intent.putExtra("USER_NAME", name); // Передаём имя пользователя
+                startActivity(intent);
+                // Закрываем регистрацию, чтобы кнопка "Назад" не возвращала сюда
+                requireActivity().finish();
 
             }
         });
